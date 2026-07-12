@@ -1,14 +1,14 @@
 cask "flora" do
   os macos: "darwin", linux: "linux"
 
-  version "0.1.0"
+  version "0.2.0"
 
   name "Flora"
   desc "Integrated visualization and diagnostics for robotics"
   homepage "https://flora.fan"
 
   on_macos do
-    sha256 "b3107ee59ddc4952baf35d6dad3d0d94c967fae4e4fcdc97ad5e31207f217298"
+    sha256 "c33d5e8d4d1184b56a2b945f1058b0e448cc525fbe68b77af171f9e8debaa394"
 
     url "https://github.com/flora-suite/flora/releases/download/v#{version}/flora-#{version}-mac-universal.dmg"
 
@@ -18,7 +18,7 @@ cask "flora" do
   on_linux do
     depends_on arch: :x86_64
 
-    sha256 "6549a5d9df4ce28ad4ef2ff8c1d33c362a9e63c1082c98f7afe7dc7d37549556"
+    sha256 "481521186087e45ed993f9ef97fc41c784e5d84c5e7ca2db13ec5d516e8b6a9b"
 
     url "https://github.com/flora-suite/flora/releases/download/v#{version}/flora-#{version}-linux-x64.tar.gz"
 
