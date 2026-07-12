@@ -43,17 +43,23 @@ jobs:
           echo "name=${BRANCH}" >> "$GITHUB_OUTPUT"
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
 
-      - name: Download release asset and update the cask
+      - name: Download release assets and update the cask
         run: |
           VERSION="${RELEASE_TAG#v}"
-          ASSET="flora-${VERSION}-mac-universal.dmg"
-          URL="https://github.com/flora-suite/flora/releases/download/${RELEASE_TAG}/${ASSET}"
+          MACOS_ASSET="flora-${VERSION}-mac-universal.dmg"
+          LINUX_ASSET="flora-${VERSION}-linux-x64.tar.gz"
+          RELEASE_URL="https://github.com/flora-suite/flora/releases/download/${RELEASE_TAG}"
 
-          curl --fail --location --retry 3 --output "/tmp/${ASSET}" "${URL}"
-          SHA256="$(sha256sum "/tmp/${ASSET}" | awk '{print $1}')"
+          curl --fail --location --retry 3 --output "/tmp/${MACOS_ASSET}" "${RELEASE_URL}/${MACOS_ASSET}"
+          curl --fail --location --retry 3 --output "/tmp/${LINUX_ASSET}" "${RELEASE_URL}/${LINUX_ASSET}"
 
-          sed -i -E "s/version \"[^\"]+\"/version \"${VERSION}\"/" Casks/flora.rb
-          sed -i -E "s/sha256 \"[a-f0-9]+\"/sha256 \"${SHA256}\"/" Casks/flora.rb
+          export VERSION
+          export MACOS_SHA256="$(sha256sum "/tmp/${MACOS_ASSET}" | awk '{print $1}')"
+          export LINUX_SHA256="$(sha256sum "/tmp/${LINUX_ASSET}" | awk '{print $1}')"
+
+          perl -0pi -e 's/(version ")[^"]+/$1$ENV{VERSION}/' Casks/flora.rb
+          perl -0pi -e 's/(on_macos do\n\s*sha256 ")[a-f0-9]+/$1$ENV{MACOS_SHA256}/' Casks/flora.rb
+          perl -0pi -e 's/(on_linux do\n\s*depends_on arch: :x86_64\n\n\s*sha256 ")[a-f0-9]+/$1$ENV{LINUX_SHA256}/' Casks/flora.rb
 
       - name: Create or update pull request
         env:

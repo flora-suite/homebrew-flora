@@ -7,7 +7,8 @@ brew tap flora-suite/flora
 brew install --cask flora
 ```
 
-After installation, launch Flora from the Applications folder or Launchpad.
+The cask supports macOS and 64-bit x86 Linux. On macOS, launch Flora from the
+Applications folder or Launchpad.
 
 ## Automated updates
 
