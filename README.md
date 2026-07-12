@@ -1,10 +1,17 @@
-# Flora Homebrew Tab
+# Flora Homebrew Tap
 
-How to install Flora using [homebrow](https://brew.sh/)
+Install Flora with [Homebrew](https://brew.sh/):
 
-``` shell
-brow tab flora-suite/homebrew-flora
-brew install flora
+```sh
+brew tap flora-suite/flora
+brew install --cask flora
 ```
 
-After the installation is successful, you can view application directory or launchpad
+After installation, launch Flora from the Applications folder or Launchpad.
+
+## Automated updates
+
+Stable Flora releases automatically open a cask-update pull request. To enable this,
+add a fine-grained personal access token named `HOMEBREW_TAP_TOKEN` to the
+`flora-suite/flora` repository. Limit the token to the `flora-suite/homebrew-flora`
+repository and grant it **Contents: Read and write** permission.

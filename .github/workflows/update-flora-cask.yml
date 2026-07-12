@@ -1,0 +1,80 @@
+name: Update Flora Cask
+
+on:
+  repository_dispatch:
+    types: [flora-release]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to package, for example v0.1.0
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      RELEASE_TAG: ${{ github.event.client_payload.tag || inputs.tag }}
+    steps:
+      - name: Check out the tap
+        uses: actions/checkout@v7
+
+      - name: Validate the release tag
+        run: |
+          [[ "${RELEASE_TAG}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+
+      - name: Prepare the update branch
+        id: branch
+        run: |
+          VERSION="${RELEASE_TAG#v}"
+          BRANCH="cicd/update-flora-${VERSION}"
+
+          if git ls-remote --exit-code --heads origin "${BRANCH}"; then
+            git fetch origin "${BRANCH}"
+            git switch --track --create "${BRANCH}" "origin/${BRANCH}"
+          else
+            git switch --create "${BRANCH}"
+          fi
+
+          echo "name=${BRANCH}" >> "$GITHUB_OUTPUT"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+
+      - name: Download release asset and update the cask
+        run: |
+          VERSION="${RELEASE_TAG#v}"
+          ASSET="flora-${VERSION}-mac-universal.dmg"
+          URL="https://github.com/flora-suite/flora/releases/download/${RELEASE_TAG}/${ASSET}"
+
+          curl --fail --location --retry 3 --output "/tmp/${ASSET}" "${URL}"
+          SHA256="$(sha256sum "/tmp/${ASSET}" | awk '{print $1}')"
+
+          sed -i -E "s/version \"[^\"]+\"/version \"${VERSION}\"/" Casks/flora.rb
+          sed -i -E "s/sha256 \"[a-f0-9]+\"/sha256 \"${SHA256}\"/" Casks/flora.rb
+
+      - name: Create or update pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ steps.branch.outputs.name }}
+          VERSION: ${{ steps.branch.outputs.version }}
+        run: |
+          if git diff --quiet; then
+            echo "Cask is already current."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Casks/flora.rb
+          git commit -m "cicd: update Flora cask to ${VERSION}"
+          git push --set-upstream origin "${BRANCH}"
+
+          if [ "$(gh pr list --head "${BRANCH}" --state open --json number --jq 'length')" -eq 0 ]; then
+            gh pr create \
+              --base main \
+              --title "cicd: update Flora cask to ${VERSION}" \
+              --body "Updates the cask from Flora release ${VERSION}."
+          fi

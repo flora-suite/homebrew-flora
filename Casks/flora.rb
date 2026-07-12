@@ -1,10 +1,10 @@
 cask "flora" do
-  version "0.0.2"
-  sha256 "a00dbafe215f995c6e47b41b2c57268208fbf61b0def784f5daf596d0ca6da89"
+  version "0.1.0"
+  sha256 "b3107ee59ddc4952baf35d6dad3d0d94c967fae4e4fcdc97ad5e31207f217298"
 
   url "https://github.com/flora-suite/flora/releases/download/v#{version}/flora-#{version}-mac-universal.dmg"
   name "Flora"
-  desc "Flora is an integrated visualization and diagnosis tool for robotics, available in your browser or macOS"
+  desc "Integrated visualization and diagnostics for robotics, available in a browser or on macOS"
   homepage "https://flora.fan"
 
   app "Flora.app"
