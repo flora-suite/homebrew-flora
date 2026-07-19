@@ -1,7 +1,8 @@
-class FloraAgent < Formula
+class FloraAgentATrc < Formula
   desc "Edge agent for syncing ROS recording files to Flora"
   homepage "https://github.com/flora-suite/flora-agent"
   license "MIT"
+  keg_only :versioned_formula
 
   on_macos do
     if Hardware::CPU.intel?
