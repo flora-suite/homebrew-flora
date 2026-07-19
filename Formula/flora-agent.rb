@@ -5,21 +5,21 @@ class FloraAgent < Formula
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/flora-suite/flora-agent/releases/download/v0.1.0-rc.1/flora-agent_0.1.0-rc.1_darwin_amd64.tar.gz"
-      sha256 "a3940f14fdb20224dab01dc2e7329d94a02b743e7cefe1288c4ca13046bd815f"
+      url "https://github.com/flora-suite/flora-agent/releases/download/v0.1.0-rc.2/flora-agent_0.1.0-rc.2_darwin_amd64.tar.gz"
+      sha256 "a8186a5eb12fcfaecb6c0239592b70c465c2289a1740e7d3b3ca5d80645c2fb0"
     else
-      url "https://github.com/flora-suite/flora-agent/releases/download/v0.1.0-rc.1/flora-agent_0.1.0-rc.1_darwin_arm64.tar.gz"
-      sha256 "c80a65d0e91ab0f5b3e7d8cbbe14f523557df31ffb2116622a48d44e3e5d02d8"
+      url "https://github.com/flora-suite/flora-agent/releases/download/v0.1.0-rc.2/flora-agent_0.1.0-rc.2_darwin_arm64.tar.gz"
+      sha256 "37295a9622dfc65e6f926793cd415d23b3319275c89d297c62a393bd194b6d11"
     end
   end
 
   on_linux do
     if Hardware::CPU.intel?
-      url "https://github.com/flora-suite/flora-agent/releases/download/v0.1.0-rc.1/flora-agent_0.1.0-rc.1_linux_amd64.tar.gz"
-      sha256 "bd2fa528d0e10233deca9a15edbcd55ead9d77bf5539a9a1a384401f2afa0da2"
+      url "https://github.com/flora-suite/flora-agent/releases/download/v0.1.0-rc.2/flora-agent_0.1.0-rc.2_linux_amd64.tar.gz"
+      sha256 "03dcd21d10b9ae29656fbc42f5433be5f78aa7ea1ae312bc050755ca5f88b6fe"
     else
-      url "https://github.com/flora-suite/flora-agent/releases/download/v0.1.0-rc.1/flora-agent_0.1.0-rc.1_linux_arm64.tar.gz"
-      sha256 "85ee656628241698bc8a5816648b67a58916f96922f19e87b623e4f6ae69a4ff"
+      url "https://github.com/flora-suite/flora-agent/releases/download/v0.1.0-rc.2/flora-agent_0.1.0-rc.2_linux_arm64.tar.gz"
+      sha256 "75c68c34efde259813dec7ab6c92ff649402cd7b459849c3945864ed8fb701d4"
     end
   end
 
